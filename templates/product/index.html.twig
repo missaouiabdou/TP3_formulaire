@@ -1,0 +1,61 @@
+{# templates/product/index.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>TP 3 - FUJIFILM X-T10</title>
+    {# Importation de Bootstrap 5.3 #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Product Page HTML -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="https://z-cdn-media.chatglm.cn/files/225d45c7-a59e-402f-bb0b-f16cc10e9225.png?auth_key=1866864762-597ad9a9568d41e59ef172a0e5228d8d-0-aed58e5e438fa5f1061068cc09cdaa7e" class="img-fluid rounded" alt="FUJIFILM X-T10 Camera">
+        </div>
+
+        <div class="col-md-6">
+            <h1 class="mb-3">FUJIFILM X-T10</h1>
+            <p class="text-muted fs-4 mb-3">$799.99</p>
+
+            <p class="mb-4">
+                Découvrez le FUJIFILM X-T10, alliant un design vintage compact à la performance moderne.
+                Équipé d'un capteur APS-C de 16 mégapixels et d'un objectif interchangeable, il offre une qualité d'image exceptionnelle
+                dans un boîtier élégant et professionnel. Idéal pour les photographes passionnés recherchant portabilité et style.
+            </p>
+
+            <ul class="list-unstyled mb-4">
+                <li><strong>Marque :</strong> FUJIFILM</li>
+                <li><strong>Modèle :</strong> X-T10</li>
+                <li><strong>Type :</strong> Hybride / Mirrorless</li>
+                <li><strong>Couleur :</strong> Noir</li>
+            </ul>
+
+            {# Début du formulaire Symfony #}
+            {{ form_start(form) }}
+
+                <div class="mb-3">
+                    {{ form_label(form.quantity, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.quantity) }}
+                    {{ form_errors(form.quantity) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.color, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.color) }}
+                    {{ form_errors(form.color) }}
+                </div>
+
+                {# Bouton Submit #}
+                {{ form_widget(form.save) }}
+
+            {{ form_end(form) }}
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
